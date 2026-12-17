@@ -160,8 +160,21 @@ const sunScreen = new THREE.Vector3();
 let lastNow = performance.now();
 let frames = 0, acc = 0, lastP = 0;
 
+let failures = 0, dead = false;
+function toStatic(err) {
+  if (dead) return; dead = true;
+  console.error('Falling back to static portfolio:', err);
+  document.body.classList.remove('loading');
+  document.body.classList.add('static', 'ready');
+  $('loader').remove();
+  try { lenis && lenis.destroy(); } catch {}
+}
 function frame(now) {
+  if (dead) return;
   requestAnimationFrame(frame);
+  try { tick(now); failures = 0; } catch (e) { if (++failures > 3) toStatic(e); }
+}
+function tick(now) {
   const dt = Math.min((now - lastNow) / 1000, 0.05); lastNow = now;
   state.t += dt;
   lenis.raf(now);
@@ -333,6 +346,7 @@ const fill = $('loaderFill'), sub = $('loaderSub');
 const step = async (pct, msg, fn) => { sub.textContent = msg; fill.style.width = pct + '%'; await new Promise((r) => setTimeout(r, 60)); fn && fn(); await new Promise((r) => setTimeout(r, 120)); };
 
 (async function boot() {
+try {
   lenis = new Lenis({ lerp: 0.085, smoothWheel: true, wheelMultiplier: 0.85 });
   lenis.stop();
   lenis.on('scroll', ({ scroll, limit }) => { state.target = limit > 0 ? clamp(scroll / limit) : 0; });
@@ -358,6 +372,7 @@ const step = async (pct, msg, fn) => { sub.textContent = msg; fill.style.width =
   };
   $('beginSound').addEventListener('click', () => begin(true));
   $('beginSilent').addEventListener('click', () => begin(false));
+} catch (e) { toStatic(e); }
 })();
 
 // Debug hook for development (harmless in production)

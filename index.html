@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>The Odyssey of Sumanth — Portfolio</title>
+  <meta name="description" content="An interactive, cinematic portfolio: sail a 3D ocean voyage through projects, skills and experience." />
+  <meta name="theme-color" content="#04070f" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2304070f'/%3E%3Cpath d='M32 10v34M32 12c10 6 14 16 14 26H32zM12 46h40l-6 8H18z' fill='%23e8b866'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="bar top"></div><div class="bar bottom"></div>
+  <div class="flash" id="flash"></div>
+
+  <div id="loader">
+    <div class="loader-inner">
+      <p class="eyebrow">A portfolio in one voyage</p>
+      <h1 class="loader-title">ODYSSEY</h1>
+      <p class="loader-sub" id="loaderSub">Charting the seas…</p>
+      <div class="loader-bar"><i id="loaderFill"></i></div>
+      <div class="loader-actions" id="loaderActions" hidden>
+        <button class="btn primary" id="beginSound">Set sail <span>with sound</span></button>
+        <button class="btn ghost" id="beginSilent">Set sail <span>in silence</span></button>
+      </div>
+      <p class="hint">Headphones recommended · Best on a desktop or laptop</p>
+    </div>
+  </div>
+
+  <header id="hud">
+    <a class="brand" href="#" id="brand" aria-label="Back to the start"><b>S</b><span>Sumanth Reddy Gurram</span></a>
+    <nav id="chapterNav" aria-label="Chapters"></nav>
+    <button id="soundBtn" class="icon-btn" aria-label="Toggle sound" aria-pressed="false">
+      <svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 10v4h4l5 4V6L7 10z" fill="currentColor"/><path class="waves" d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </header>
+
+  <div id="chapterCard" aria-hidden="true"><span class="num"></span><h2></h2></div>
+  <aside id="log" aria-hidden="true"><div class="line"><i></i></div><div class="read"><b id="logDay">Day I</b><span id="logTime">Dawn</span></div></aside>
+  <div id="scrollHint"><span>Scroll to sail</span><i></i></div>
+
+  <main id="story"></main>
+  <div id="spacer"></div>
+
+  <noscript><p style="position:fixed;inset:auto 16px 16px;color:#fff;z-index:99">This portfolio uses WebGL and JavaScript. Please enable JavaScript.</p></noscript>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

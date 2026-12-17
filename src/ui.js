@@ -63,7 +63,7 @@ export function createUI({ onSeek }) {
     });
 
   // ── Experience (three title cards in the storm)
-  const xs = 0.497, xw = 0.058;
+  const xs = 0.492, xw = 0.046;
   content.experience.forEach((x, i) => add(`p-xp${i}`, `xp ${i % 2 ? 'right' : 'left'}`, `
     <div class="card glass">
       <span class="period">${esc(x.period)}</span>
@@ -78,7 +78,7 @@ export function createUI({ onSeek }) {
     const side = i % 2 === 0 ? 'left' : 'right'; // island on the opposite side
     add(`p-proj${i}`, `proj ${side}`, `
       <div class="card glass">
-        <span class="idx">ISLAND ${String(i + 1).padStart(2, '0')} / ${String(content.projects.length).padStart(2, '0')}</span>
+        <span class="idx">PORT ${String(i + 1).padStart(2, '0')} / ${String(content.projects.length).padStart(2, '0')}</span>
         <h3>${esc(pr.name)}</h3><span class="kind">${esc(pr.kind)}</span>
         <p>${esc(pr.text)}</p>
         <ul class="tags">${pr.tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>

@@ -6,7 +6,7 @@ Scroll to sail. A procedural trireme crosses a real-time ocean through dawn, a s
 - **Stack:** Vite · Three.js (custom GLSL ocean/sky/post-processing) · GSAP · Lenis. No audio or model files — everything is generated in code.
 
 ## Edit your content
-All text, projects, skills and links live in [`src/content.js`](src/content.js). Anything marked `(placeholder)` is sample copy.
+All text, projects, skills and links live in [`src/content.js`](src/content.js). 
 
 ## Run locally
 ```bash

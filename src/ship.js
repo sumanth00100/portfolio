@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { heightAt } from './waves.js';
 import { clamp, damp, fbm } from './util.js';
+import { createCaptain } from './captain.js';
 
 const L = 22; // hull length (stern +z, bow -z)
 
@@ -202,6 +203,14 @@ export function createShip() {
       body.add(sh);
     }
 
+  // raised stern platform + the captain
+  const platform = new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.9, 2.7), wood);
+  platform.position.set(0, 2.05, 8.1); body.add(platform);
+  const captain = createCaptain();
+  captain.group.position.set(0, 3.0, 8.2);
+  captain.group.scale.setScalar(1.25);
+  body.add(captain.group);
+
   // stern lantern
   const lantern = new THREE.Mesh(new THREE.SphereGeometry(0.24, 12, 10), new THREE.MeshBasicMaterial({ color: new THREE.Color(5, 3, 1.2) }));
   lantern.position.set(0, sternTop + 3.7, L / 2 - 0.2); body.add(lantern);
@@ -249,6 +258,7 @@ export function createShip() {
       o.pivot.rotation.z = -o.side * (0.04 + 0.27 * (0.5 - 0.5 * Math.cos(ph)));
     }
 
+    captain.update(t, storm, clamp(speed * 0.05, 0, 1));
     const l = night * (0.95 + Math.sin(t * 9) * 0.04 + Math.sin(t * 23) * 0.03);
     light.intensity = l * 120; deckLight.intensity = l * 55;
   }

@@ -299,6 +299,11 @@ function tick(now) {
   const fov = base.fov + clamp(speed * 0.02, 0, 4) + (1 - ix) * 8;
   if (Math.abs(camera.fov - fov) > 0.01) { camera.fov = damp(camera.fov, fov, 3, dt); camera.updateProjectionMatrix(); }
 
+  if (window.__camOverride) { // dev-only inspection hook
+    const o = window.__camOverride;
+    camera.position.set(sp.x + o.pos[0], sp.y + o.pos[1], sp.z + o.pos[2]);
+    camera.lookAt(sp.x + o.look[0], sp.y + o.look[1], sp.z + o.look[2]);
+  }
   ocean.position.set(camera.position.x, 0, camera.position.z);
   sky.position.copy(camera.position);
   ou.uCam.value.copy(camera.position);
